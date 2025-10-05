@@ -6,18 +6,19 @@ import {
 } from '@embeddable.com/core';
 import React, { useMemo } from 'react';
 
-import formatValue from '../../util/format';
-import Container from './Container';
-import { WarningIcon } from './Icons';
-import { Theme } from '../../themes/theme';
+import formatValue from '../util/format';
+import Container from '../Container';
+import { WarningIcon } from '../icons';
+import { Theme } from '../themes/theme';
 import { useTheme } from '@embeddable.com/react';
-import { Position } from '../../enums/Position';
-import { DynamicIcon, IconName } from 'lucide-react/dynamic.mjs';
+
+import { IconName, DynamicIcon } from 'lucide-react/dynamic.mjs';
+import Position from './enums/position';
 
 type Props = {
   results: DataResponse;
   prevResults?: DataResponse;
-  prevTimeFilter?: TimeRange;  
+  prevTimeFilter?: TimeRange;
   iconName?: IconName;
   iconPosition?: Position;
   title?: string;
@@ -139,34 +140,51 @@ export default (props: Props) => {
   }
 
   const CustomIcon = ({
-    name,
-    position,
+    iconName,
+    iconPosition,
   }: {
-    name: IconName;
-    position: Position;
-  }) => {    
-    const styles = {
-      top_left: { top: 0, left: 0 },
-      top_right: { top: 0, right: 0 },
-      left: { top: '50%', left: 0 },
-      right: { top: '50%', right: 0 },
-      bottom_left: { bottom: 0, left: 0 },
-      bottom_right: { bottom: 0, right: 0 },
+    iconName?: IconName;
+    iconPosition?: Position;
+  }) => {
+    const positionStyles = {
+      top_left: {
+        top: 0,
+        left: 0,
+      },
+      top_right: {
+        top: 0,
+        right: 0,
+      },
+      bottom_left: {
+        bottom: 0,
+        left: 0,
+      },
+      bottom_right: {
+        bottom: 0,
+        right: 0,
+      },
+      left: {
+        top: '50%',
+        left: 0,
+      },
+      right: {
+        top: '50%',
+        right: 0,
+      },
     };
 
     return (
       <DynamicIcon
+        name={iconName}
         className="absolute"
-        style={styles[position]}
-        name={name}
-        size={16}
+        style={positionStyles[iconPosition]}
       />
     );
   };
 
   return (
     <Container {...props} className="overflow-y-hidden">
-      <CustomIcon name={props.iconName} position={props.iconPosition} />
+      <CustomIcon iconName={props.iconName} iconPosition={props.iconPosition} />
       <div
         className={`
           flex

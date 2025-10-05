@@ -1,6 +1,3 @@
-import { useTheme } from '@embeddable.com/react';
-import { Theme } from '../themes/theme';
-
 type Props = {
   className?: string;
   height?: number | string;

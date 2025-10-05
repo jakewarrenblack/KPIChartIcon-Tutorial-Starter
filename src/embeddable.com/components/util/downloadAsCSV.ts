@@ -1,6 +1,6 @@
 import { DataResponse } from '@embeddable.com/core';
 
-import { ContainerProps } from '../components/KPIChartIcon/Container';
+import { ContainerProps } from '../Container';
 
 type DataResponseData = { [key: string]: any };
 
@@ -56,14 +56,18 @@ const downloadAsCSV = (
         (row) =>
           row
             .map(String) // convert every value to String
-            .map((v) => v.replace(/"/g, '""')) // escape double quotes
+            .map((v) => v.replaceAll('"', '""')) // escape double quotes
             .map((v) => `"${v}"`) // quote it
             .join(','), // comma-separated
       )
       .join('\r\n'); // rows starting on new lines
   };
 
-  const downloadBlob = (content: string, filename: string, contentType: string) => {
+  const downloadBlob = (
+    content: string,
+    filename: string,
+    contentType: string,
+  ) => {
     // Create a blob
     const blob = new Blob([content], { type: contentType });
     const url = URL.createObjectURL(blob);
@@ -95,7 +99,11 @@ const downloadAsCSV = (
   return setTimeout(() => {
     const timestamp = new Date().toISOString();
 
-    downloadBlob(prepCSV(), `${cleanedChartName}-${timestamp}.csv`, 'text/csv;charset=utf-8;');
+    downloadBlob(
+      prepCSV(),
+      `${cleanedChartName}-${timestamp}.csv`,
+      'text/csv;charset=utf-8;',
+    );
   }, 200); //timeout set to indicate that the download is in progress (if instant it can appear to the user that it hasn't been successful)
 };
 

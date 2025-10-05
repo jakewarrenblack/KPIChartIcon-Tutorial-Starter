@@ -1,6 +1,6 @@
 import { useTheme } from '@embeddable.com/react';
 import React from 'react';
-import { Theme } from '../../themes/theme';
+import { Theme } from './themes/theme';
 
 type Props = {
   title?: string;

@@ -38,13 +38,17 @@ const dateFormatter = new Intl.DateTimeFormat();
  * @param opt - Formatting options or type
  * @returns The formatted value as a string
  */
-export default function formatValue(str: string = '', opt: Type | Options = 'string') {
+export default function formatValue(
+  str: string = '',
+  opt: Type | Options = 'string',
+) {
   if (str === null) return null;
 
   const { type, dateFormat, meta, truncate, dps }: Options =
     typeof opt === 'string' ? { type: opt } : opt;
 
-  if (type === 'number') return wrap(numberFormatter(dps).format(parseFloat(str)));
+  if (type === 'number')
+    return wrap(numberFormatter(dps).format(parseFloat(str)));
 
   if (type === 'date' && str.endsWith('T00:00:00.000')) {
     return wrap(dateFormatter.format(new Date(str)));
@@ -66,3 +70,11 @@ export default function formatValue(str: string = '', opt: Type | Options = 'str
     return `${meta?.pretext || ''}${v}${meta?.posttext || ''}`;
   }
 }
+
+export const detectAndReturnLinks = (text: string) => {
+  if (!text) {
+    return { linkText: null, linkUrl: null };
+  }
+  const linkData = /\[(.*)\]\((.*)\)/.exec(text);
+  return { linkText: linkData?.[1], linkUrl: encodeURI(linkData?.[2] || '') };
+};

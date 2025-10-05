@@ -44,11 +44,15 @@
 
 /* Day Picker */
 .rdp-day_button {
-  border-radius: var(--embeddable-controls-datepicker-radiuses-button) !important;
+  border-radius: var(
+    --embeddable-controls-datepicker-radiuses-button
+  ) !important;
 }
 
 .rdp-week_number {
-  border-radius: var(--embeddable-controls-datepicker-radiuses-weekNumber) !important;
+  border-radius: var(
+    --embeddable-controls-datepicker-radiuses-weekNumber
+  ) !important;
 }
 
 /* DAY MODIFIERS */
@@ -58,49 +62,75 @@
 
 .rdp-hidden {
   visibility: hidden;
-  color: var(--embeddable-controls-datepicker-font-colors-rangeStart) !important;
+  color: var(
+    --embeddable-controls-datepicker-font-colors-rangeStart
+  ) !important;
 }
 
 .rdp-range_start {
-  background: var(--embeddable-controls-datepicker-backgrounds-colors-rangeStart) !important;
+  background: var(
+    --embeddable-controls-datepicker-backgrounds-colors-rangeStart
+  ) !important;
 }
 
 .rdp-range_start .rdp-day_button {
-  background-color: var(--embeddable-controls-datepicker-backgrounds-colors-rangeStart) !important;
-  color: var(--embeddable-controls-datepicker-font-colors-rangeStart) !important;
-  border-radius: var(--embeddable-controls-datepicker-radiuses-buttonStart) !important;
+  background-color: var(
+    --embeddable-controls-datepicker-backgrounds-colors-rangeStart
+  ) !important;
+  color: var(
+    --embeddable-controls-datepicker-font-colors-rangeStart
+  ) !important;
+  border-radius: var(
+    --embeddable-controls-datepicker-radiuses-buttonStart
+  ) !important;
 }
 
 .rdp-range_middle {
-  background-color: var(--embeddable-controls-datepicker-backgrounds-colors-rangeMiddle) !important;
+  background-color: var(
+    --embeddable-controls-datepicker-backgrounds-colors-rangeMiddle
+  ) !important;
 }
 
 .rdp-range_middle .rdp-day_button {
-  color: var(--embeddable-controls-datepicker-font-colors-rangeMiddle) !important;
+  color: var(
+    --embeddable-controls-datepicker-font-colors-rangeMiddle
+  ) !important;
 }
 
 .rdp-range_end {
-  background: var(--embeddable-controls-datepicker-backgrounds-colors-rangeEnd) !important;
+  background: var(
+    --embeddable-controls-datepicker-backgrounds-colors-rangeEnd
+  ) !important;
   color: var(--embeddable-controls-datepicker-font-colors-rangeEnd) !important;
 }
 
 .rdp-range_end .rdp-day_button {
   color: var(--embeddable-controls-datepicker-font-colors-rangeEnd) !important;
-  background-color: var(--embeddable-controls-datepicker-backgrounds-colors-rangeEnd) !important;
-  border-radius: var(--embeddable-controls-datepicker-radiuses-buttonEnd) !important;
+  background-color: var(
+    --embeddable-controls-datepicker-backgrounds-colors-rangeEnd
+  ) !important;
+  border-radius: var(
+    --embeddable-controls-datepicker-radiuses-buttonEnd
+  ) !important;
 }
 
 .rdp-day.rdp-range_end {
-  border-radius: var(--embeddable-controls-datepicker-radiuses-buttonEnd) !important;
+  border-radius: var(
+    --embeddable-controls-datepicker-radiuses-buttonEnd
+  ) !important;
 }
 
 .rdp-day.rdp-range_start {
-  border-radius: var(--embeddable-controls-datepicker-radiuses-buttonStart) !important;
+  border-radius: var(
+    --embeddable-controls-datepicker-radiuses-buttonStart
+  ) !important;
 }
 
 .rdp-day.rdp-range_start.rdp-range_end,
 .rdp-day.rdp-range_start.rdp-range_end .rdp-day_button {
-  border-radius: var(--embeddable-controls-datepicker-radiuses-button) !important;
+  border-radius: var(
+    --embeddable-controls-datepicker-radiuses-button
+  ) !important;
 }
 
 /* Spinner */

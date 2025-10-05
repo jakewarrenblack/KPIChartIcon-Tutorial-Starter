@@ -3,14 +3,14 @@ import React, { PropsWithChildren, useEffect, useRef, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { useTheme } from '@embeddable.com/react';
 
-import useResize, { Size } from '../../hooks/useResize';
+import useResize, { Size } from './hooks/useResize';
 import Description from './Description';
 import DownloadMenu from './DownloadMenu';
 import Spinner from './Spinner';
 import Title from './Title';
-import { WarningIcon } from '../KPIChartIcon/Icons';
+import { WarningIcon } from './icons';
+import { Theme } from './themes/theme';
 import './index.css';
-import { Theme } from '../../themes/theme';
 
 type DataResponseData = (
   | {
@@ -88,7 +88,9 @@ export default ({
     ? {
         isLoading: props.results.some((result) => result.isLoading),
         error: props.results.some((result) => result.error),
-        data: props.results.flatMap((result) => result.data).filter((data) => data),
+        data: props.results
+          .flatMap((result) => result.data)
+          .filter((data) => data),
       }
     : props.results || {};
   const noData = !isLoading && !data?.length;
@@ -121,15 +123,24 @@ export default ({
           </div>
         ) : null}
         <Spinner show={isLoading || preppingDownload} />
-        <div className={`h-full relative flex flex-col`} ref={refExportPNGElement}>
+        <div
+          className={`h-full relative flex flex-col`}
+          ref={refExportPNGElement}
+        >
           <div className={`flex flex-col items-${theme.charts.textJustify}`}>
             <Title title={props.title} />
             <Description description={props.description} />
           </div>
 
-          <div ref={refResize} className={twMerge(`relative grow flex flex-col`, className || '')}>
+          <div
+            ref={refResize}
+            className={twMerge(`relative grow flex flex-col`, className || '')}
+          >
             <div
-              className={twMerge('-z-0 flex flex-col', childContainerClassName || '')}
+              className={twMerge(
+                '-z-0 flex flex-col',
+                childContainerClassName || '',
+              )}
               style={{ height: `${height}px` }}
             >
               {
@@ -163,7 +174,8 @@ export default ({
             )}
           </div>
         </div>
-        {!isLoading && (props.enableDownloadAsCSV || props.enableDownloadAsPNG) ? (
+        {!isLoading &&
+        (props.enableDownloadAsCSV || props.enableDownloadAsPNG) ? (
           <DownloadMenu
             csvOpts={{
               chartName: props.title || 'chart',
@@ -178,7 +190,10 @@ export default ({
             downloadAllFunction={props.downloadAllFunction}
             enableDownloadAsCSV={props.enableDownloadAsCSV}
             enableDownloadAsPNG={props.enableDownloadAsPNG}
-            pngOpts={{ chartName: props.title || 'chart', element: refExportPNGElement.current }}
+            pngOpts={{
+              chartName: props.title || 'chart',
+              element: refExportPNGElement.current,
+            }}
             preppingDownload={preppingDownload}
             setPreppingDownload={setPreppingDownload}
           />

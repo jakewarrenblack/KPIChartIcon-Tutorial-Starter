@@ -6,14 +6,10 @@ import {
 } from '@embeddable.com/react';
 
 import Component from './index';
-import PositionType from '../../types/Position.type.emb';
-import IconNameType from '../../types/Icon.type.emb';
-import { Position } from '../../enums/Position';
-import { IconName } from 'lucide-react/dynamic.mjs';
 
 export const meta = {
   name: 'KPIChartIcon',
-  label: 'KPI chart with icon',
+  label: 'KPI Chart with Icon',
   defaultWidth: 200,
   defaultHeight: 150,
   classNames: ['inside-card'],
@@ -61,21 +57,6 @@ export const meta = {
       label: 'Comparison date range',
       description: 'Date range',
       category: 'Variables to configure',
-    },
-    {
-      name: 'iconName',
-      type: IconNameType,
-      label: 'Icon Name',
-      description: 'Name of the icon to display next to the KPI',
-      category: 'Chart settings',
-    },
-    {
-      name: 'iconPosition',
-      type: PositionType,
-      label: 'Icon Position',
-      description: 'Position of the icon relative to the KPI',
-      defaultValue: 'left',
-      category: 'Chart settings',
     },
     {
       name: 'title',
@@ -154,8 +135,6 @@ export default defineComponent(Component, meta, {
   props: (inputs: Inputs<typeof meta>) => {
     return {
       ...inputs,
-      iconName: inputs.iconName as IconName,
-      iconPosition: inputs.iconPosition as Position,
       results: loadData({
         from: inputs.ds,
         select: [inputs.metric],

@@ -2,13 +2,13 @@ import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 import { DataResponse } from '@embeddable.com/core';
 import { useTheme } from '@embeddable.com/react';
 
-import IconDownloadCSV from '../../icons/DownloadCsv';
-import IconDownloadPNG from '../../icons/DownloadPng';
-import IconVerticalEllipsis from '../../icons/VerticalEllipsis';
-import downloadAsCSV from '../../util/downloadAsCsv';
-import downloadAsPNG from '../../util/downloadAsPng';
+import IconDownloadCSV from './icons/DownloadCSV';
+import IconDownloadPNG from './icons/DownloadPNG';
+import IconVerticalEllipsis from './icons/VerticalEllipsis';
+import downloadAsCSV from './util/downloadAsCSV';
+import downloadAsPNG from './util/downloadAsPNG';
 import { ContainerProps } from './Container';
-import { Theme } from '../../themes/theme';
+import { Theme } from './themes/theme';
 
 const FOCUS_TIMEOUT_MS = 200;
 const PNG_TIMEOUT_MS = 200;
@@ -76,7 +76,13 @@ const DownloadMenu: React.FC<Props> = (props) => {
       }
       setIsDownloadStarted(false);
     }
-  }, [isDownloadStarted, pngOpts, preppingDownload, setPreppingDownload, theme]);
+  }, [
+    isDownloadStarted,
+    pngOpts,
+    preppingDownload,
+    setPreppingDownload,
+    theme,
+  ]);
 
   useEffect(() => {
     if (showMenu) {
@@ -106,7 +112,9 @@ const DownloadMenu: React.FC<Props> = (props) => {
   }, [focusedMenuItem]);
 
   // Handle CSV downloads using supplied options
-  const handleCSVClick = (e: React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>) => {
+  const handleCSVClick = (
+    e: React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>,
+  ) => {
     e.preventDefault();
     if (!csvOpts) {
       console.error('No CSV options supplied');
@@ -116,16 +124,25 @@ const DownloadMenu: React.FC<Props> = (props) => {
     // concatenate results data if results is an array (from pivot table)
     let data: DataResponse['data'] = [];
     if (Array.isArray(csvProps.results)) {
-      data = csvProps.results.reduce((acc: DataResponse['data'] = [], result) => {
-        if (result?.data) {
-          acc.push(...result.data);
-        }
-        return acc;
-      }, []);
+      data = csvProps.results.reduce(
+        (acc: DataResponse['data'] = [], result) => {
+          if (result?.data) {
+            acc.push(...result.data);
+          }
+          return acc;
+        },
+        [],
+      );
     } else {
       data = csvProps.results?.data;
     }
-    downloadAsCSV(csvProps, data, csvProps.prevResults?.data, chartName, setPreppingDownload);
+    downloadAsCSV(
+      csvProps,
+      data,
+      csvProps.prevResults?.data,
+      chartName,
+      setPreppingDownload,
+    );
   };
 
   // Used for handling keydown events on the menu items
@@ -145,7 +162,9 @@ const DownloadMenu: React.FC<Props> = (props) => {
   };
 
   // Handle the Click on the PNG icon - triggers the useEffect above
-  const handlePNGClick = (e: React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>) => {
+  const handlePNGClick = (
+    e: React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>,
+  ) => {
     e.preventDefault();
     setShowMenu(false);
     setPreppingDownload(true);
@@ -270,7 +289,9 @@ const DownloadMenu: React.FC<Props> = (props) => {
                     <a
                       href="#"
                       onClick={handleCSVClick}
-                      onKeyDown={(e) => handleKeyDownCallback(e, handleCSVClick, false)}
+                      onKeyDown={(e) =>
+                        handleKeyDownCallback(e, handleCSVClick, false)
+                      }
                       className={`
                         flex
                         items-center
@@ -284,7 +305,8 @@ const DownloadMenu: React.FC<Props> = (props) => {
                       onFocus={() => setFocusedMenuItem('csv')}
                       onBlur={() => setFocusedMenuItem('')}
                     >
-                      <IconDownloadCSV className="cursor-pointer inline-block mr-2" /> Download CSV
+                      <IconDownloadCSV className="cursor-pointer inline-block mr-2" />{' '}
+                      Download CSV
                     </a>
                   </li>
                   {downloadAllFunction && (
@@ -295,7 +317,9 @@ const DownloadMenu: React.FC<Props> = (props) => {
                           e.preventDefault();
                           downloadAllFunction();
                         }}
-                        onKeyDown={(e) => handleKeyDownCallback(e, downloadAllFunction, false)}
+                        onKeyDown={(e) =>
+                          handleKeyDownCallback(e, downloadAllFunction, false)
+                        }
                         className={`
                         flex
                         items-center
@@ -308,8 +332,8 @@ const DownloadMenu: React.FC<Props> = (props) => {
                         onFocus={() => setFocusedMenuItem('downloadAll')}
                         onBlur={() => setFocusedMenuItem('')}
                       >
-                        <IconDownloadCSV className="cursor-pointer inline-block mr-2" /> Download
-                        All as CSV
+                        <IconDownloadCSV className="cursor-pointer inline-block mr-2" />{' '}
+                        Download All as CSV
                       </a>
                     </li>
                   )}
@@ -317,7 +341,9 @@ const DownloadMenu: React.FC<Props> = (props) => {
                     <a
                       href="#"
                       onClick={handlePNGClick}
-                      onKeyDown={(e) => handleKeyDownCallback(e, handlePNGClick, false)}
+                      onKeyDown={(e) =>
+                        handleKeyDownCallback(e, handlePNGClick, false)
+                      }
                       className={`
                         flex
                         items-center
@@ -330,7 +356,8 @@ const DownloadMenu: React.FC<Props> = (props) => {
                       onFocus={() => setFocusedMenuItem('png')}
                       onBlur={() => setFocusedMenuItem('')}
                     >
-                      <IconDownloadPNG className="cursor-pointer inline-block mr-2" /> Download PNG
+                      <IconDownloadPNG className="cursor-pointer inline-block mr-2" />{' '}
+                      Download PNG
                     </a>
                   </li>
                 </ul>

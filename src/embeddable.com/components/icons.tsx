@@ -1,11 +1,17 @@
 import React, { MouseEventHandler } from 'react';
-import { Theme } from '../../themes/theme';
+import { Theme } from './themes/theme';
 import { useTheme } from '@embeddable.com/react';
 
 export const ClearIcon = () => {
   const theme: Theme = useTheme() as Theme;
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="17"
+      viewBox="0 0 16 17"
+      fill="none"
+    >
       <path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -24,7 +30,13 @@ export const ClearIcon = () => {
 
 export const SortDown = (props: { fill: string }) => {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="17"
+      height="16"
+      viewBox="0 0 17 16"
+      fill="none"
+    >
       <path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -37,7 +49,13 @@ export const SortDown = (props: { fill: string }) => {
 
 export const SortUp = (props: { fill: string }) => {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+    >
       <path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -220,7 +238,13 @@ export const CalendarIcon = ({
 export const WarningIcon = () => {
   const theme: Theme = useTheme() as Theme;
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <g clipPath="url(#clip0_670_650)">
         <path
           fillRule="evenodd"

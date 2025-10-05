@@ -1,5 +1,5 @@
 import libraryThemeProvider0 from '@embeddable.com/vanilla-components/dist/embeddable-theme-9d0f7.js'
-import localThemeProvider from 'C:/Users/Jake/work/embeddable-boilerplate/embeddable.theme.ts';
+import localThemeProvider from 'C:/Users/Jake/work/Embeddable-KPIChartIcon/embeddable.theme.ts';
 
 import { defineTheme } from '@embeddable.com/core';
 

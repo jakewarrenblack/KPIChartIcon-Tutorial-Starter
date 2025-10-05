@@ -9,7 +9,13 @@ const VerticalEllipsis: React.FC<Props> = (props) => {
   const theme: Theme = useTheme() as Theme;
 
   return (
-    <svg width="4" height="18" viewBox="0 0 4 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg
+      width="4"
+      height="18"
+      viewBox="0 0 4 18"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <path
         d="M4 2C4 3.10457 3.10457 4 2 4C0.89543 4 0 3.10457 0 2C0 0.89543 0.89543 0 2 0C3.10457 0 4 0.89543 4 2Z"
         fill={theme.svg.fillNormal}
